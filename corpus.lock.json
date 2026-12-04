@@ -1,13 +1,13 @@
 {
-  "builtAt": "2026-11-27",
+  "builtAt": "2026-12-04",
   "sources": {
-    "content/projects.json": "96877346ab50523b",
-    "content/projects.en.json": "85e021eeebf48c0b",
-    "content/profile.json": "4d1acd605f9d67a6",
-    "content/resume.json": "214930254dee96a5",
+    "content/projects.json": "28551109cf847939",
+    "content/projects.en.json": "0c834d727976f1e6",
+    "content/profile.json": "f7697e5320ca88b8",
+    "content/resume.json": "39c6e17361e39935",
     "content/research.json": "44c463d9063249ee",
-    "content/profile.en.json": "cde37cc8e32868bc",
-    "content/resume.en.json": "96fcfb6608bc3f1a",
+    "content/profile.en.json": "1406e6dcb2a42105",
+    "content/resume.en.json": "c507f33d8487e2dd",
     "content/research.en.json": "1615d98ce0ee4a6b",
     "corpus/src/this-site.md": "a68da09ca8bb9f86"
   }

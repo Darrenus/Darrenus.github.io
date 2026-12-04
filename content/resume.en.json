@@ -92,10 +92,10 @@
       },
       "summary": "Worked to cost-reduction briefs from engineering, product planning and project management in Shanghai from February to July 2026, and led a ~20-person data group from April.",
       "highlights": [
-        "Team lead: led the AI enablement team’s data group of about 20 from April 2026 — daily stand-ups, an owner and a product manager paired to every business request, delivery tracked through acceptance, and the team’s shared LLM budget and API keys.",
+        "Team lead: led the AI enablement team’s data group of about 20 from April 2026 — daily stand-ups, an owner and a product manager paired to every business request, delivery tracked through acceptance, and the team’s shared LLM budget and API keys, split across two plans by purpose — a metered plan for general calls, a coding plan wired into Claude Code.",
         "Connector selection agent: in production with the vehicle-architecture team. The company’s rollout poster credits it with cutting a selection from 10–15 minutes of manual lookup, or up to 48 hours waiting on suppliers, to 2–3 minutes, across five product collections and 143 part specifications. I took over a 1.6k-line prototype and owned development through four iterations, growing it into an 8.5k-line Flask, LangChain and MongoDB system.",
         "The decision worth describing: removing the LLM call that wrote the database query. The model only parses one sentence into exact, fuzzy and range filters on a fixed JSON schema, and the query is built by deterministic code — so a wrong answer localises immediately to either parsing or rules.",
-        "PRD review agent: multimodal input (one-liners, links, audio and video, drafts) with completeness diagnosis, Mermaid flowcharts and write-back to Feishu docs. In use on Dify, with a LangChain port beginning at handover.",
+        "PRD review agent: multimodal input (one-liners, links, audio and video, drafts) sorted by a three-way requirement taxonomy I defined (data, operational, documentation), with completeness diagnosis, Mermaid flowcharts and write-back to Feishu docs. In use on Dify, with a LangChain port working but not production-hardened at handover.",
         "Retrieval and reuse: built the five-path retrieval of BodyCraft, an engineering-document search system used by about 100 body engineers, and co-built the team’s skill-asset platform with two colleagues, designing its unified MCP calling interface.",
         "Also contributed to the team’s conversational spreadsheet-analysis platform (see Projects), owning its backend storage and async layer and co-authoring the invention disclosure behind the method."
       ],
@@ -141,14 +141,14 @@
       "summary": "Built the vision models for a special-operations competency examination system in Zhengzhou, run with the municipal emergency-management bureau, owning three examination scenarios across two trades.",
       "highlights": [
         "Worked on an examination system with the municipal emergency-management bureau. Four to five synchronized cameras assess procedural compliance and completeness. The system ran live exams every working day for over a month; I owned three examination scenarios across two trades and set the annotation specification with the data department.",
-        "Replaced YOLO detection plus hand-written rules with graph-based scoring. YOLOv8 extracts component centres, sizes, angles and classes; assembly constraints connect them into a graph, and a graph convolutional network predicts installation and step-completion states.",
-        "Models reached around 90% accuracy in internal acceptance testing. Human co-invigilation and tablet scoring provided a fallback so an algorithm failure would not interrupt an exam."
+        "For the steel-scaffold crossing-frame scenario, replaced YOLO detection plus hand-written rules with graph-based scoring. YOLOv8 extracts component centres, sizes, angles and classes; each step’s assembly constraints connect them into a graph, and a two-layer graph convolutional network judges whether the step is complete, trained on step labels generated from the assembly rules rather than per-component annotation.",
+        "In live examinations, step-level judgement accuracy measured around 90%. Human co-invigilation and tablet scoring provided a fallback so an algorithm failure would not interrupt an exam."
       ],
       "metrics": [
         {
           "value": "~90%",
-          "label": "Model accuracy",
-          "qualifier": "Internal acceptance testing"
+          "label": "Step-judgement accuracy",
+          "qualifier": "Measured in live exams"
         },
         {
           "value": "3",

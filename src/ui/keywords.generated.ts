@@ -106,4 +106,6 @@ export const RESUME_KEYWORDS = [
   "工业机器人",
   "Web",
   "微信小程序",
+  "MyBatis",
+  "Druid",
 ] as const;
