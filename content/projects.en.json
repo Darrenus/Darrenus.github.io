@@ -339,7 +339,7 @@
     "slug": "spreadsheet-qa",
     "name": "Internal spreadsheet Q&A platform",
     "subtitle": "Conversational spreadsheet analysis",
-    "role": "Backend contributor · patent co-inventor — SAIC team platform",
+    "role": "Backend contributor · co-author of the invention disclosure — SAIC team platform",
     "period": {
       "start": "2026.02",
       "end": "2026.05"
@@ -349,7 +349,7 @@
       "A team platform: FastAPI and SQLAlchemy backend on MySQL, Redis, MinIO and Qwen, with a React front end streaming over SSE. Rolled out to 20+ internal pilot users, whose trial feedback estimated about two hours of manual work saved per person per day.",
       "My scope was the storage and async layer: uploads to MinIO with table metadata in MySQL, a Redis-backed task queue with scheduler and worker processes for ingestion, and Redis caching.",
       "Co-designed and helped build the Planner–Executor refactor. The planner emits only a structured plan — intent, target fields, actions, constraints and failure policy; the executor runs whitelisted actions over a read-only SQL layer with table-, field- and role-level whitelists. The second phase of the refactor was led by other team members.",
-      "Co-authored the invention disclosure as one of the inventors, filed June 2026 and under examination; the method gates execution on a pre-execution score in which access compliance is a hard gate. The core was later rebuilt as a native tool inside an open-source agent runtime, exposing only a controlled clarify / result_table / result_chart protocol."
+      "Co-authored the invention disclosure as one of two named technical contacts; the company filed it in June 2026 and it is not yet published, with the inventor list set by the company; the method gates execution on a pre-execution score in which access compliance is a hard gate. The core was later rebuilt as a native tool inside an open-source agent runtime, exposing only a controlled clarify / result_table / result_chart protocol."
     ],
     "metrics": [
       {
