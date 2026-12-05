@@ -36,6 +36,9 @@ jobs:
       - name: Check the corpus is present
         run: test -f public/corpus/index.json || (echo "public/corpus/index.json missing — run 'npm run corpus' and commit it" && exit 1)
 
+      - name: Test content and page rendering
+        run: npm test
+
       - name: Build
         run: npm run build
         env:

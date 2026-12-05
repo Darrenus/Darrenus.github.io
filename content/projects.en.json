@@ -98,6 +98,7 @@
       "Separates \"how should this prompt be written\" into three layers — task type, domain constraints and model differences — rather than maintaining one general template.",
       "Early stage: only the initial commit exists so far, with the rule set and its evaluation still taking shape. Not yet a finished tool."
     ],
+    "metrics": [],
     "links": [
       {
         "kind": "internal",
@@ -400,6 +401,7 @@
       "Module-by-module notes on its agent loop, tool layer and runtime sandbox, and on the specific problems each choice solves.",
       "Compared point by point against the coding agent I wrote from scratch, to tell which practices are necessary and which are merely conventional."
     ],
+    "metrics": [],
     "links": [
       {
         "kind": "internal",
