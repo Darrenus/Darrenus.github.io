@@ -3,7 +3,7 @@ import ChatParticles from "./ChatParticles";
 import { createTransport } from "../agent/transport";
 import { hasModel } from "../agent/config";
 import { chatReveal } from "./earth-navigation";
-import { PROJECTS } from "../content/projects";
+import { HOME_PROJECTS } from "../content/projects";
 import { t, localizedHref } from "../i18n";
 import LanguageSwitch from "./LanguageSwitch";
 import {
@@ -58,7 +58,7 @@ export default function PortalHome() {
     },
     [],
   );
-  const project = PROJECTS[projectIndex];
+  const project = HOME_PROJECTS[projectIndex];
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const changeMotion = () => {
@@ -268,10 +268,10 @@ export default function PortalHome() {
         </div>
         <p className="earth-overline">
           {t("精选项目")}{" "}
-          <span>{String(projectIndex + 1).padStart(2, "0")} / {String(PROJECTS.length).padStart(2, "0")}</span>
+          <span>{String(projectIndex + 1).padStart(2, "0")} / {String(HOME_PROJECTS.length).padStart(2, "0")}</span>
         </p>
         <div className="earth-project-tabs" role="group" aria-label={t("选择项目")}>
-          {PROJECTS.map((item, i) => (
+          {HOME_PROJECTS.map((item, i) => (
             <button
               key={item.id}
               aria-pressed={i === projectIndex}

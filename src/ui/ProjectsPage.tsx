@@ -1,10 +1,17 @@
-import { PROJECTS } from "../content/projects";
-import { t, localizedHref } from "../i18n";
+import { PROJECTS, projectCommitDate } from "../content/projects";
+import { t, localizedHref, formatDate } from "../i18n";
 import SiteFooter from "./SiteFooter";
 import { useEffect } from "react";
-import { CONTENT, formatPeriod } from "../content";
+import { CONTENT, formatPeriod, type ProjectEntry } from "../content";
 import { ProjectLinks, ProjectSiteHeader, ProjectTags } from "./project-ui";
 import "./projects.css";
+
+function ProjectDate({ project }: { project: ProjectEntry }) {
+  const date = projectCommitDate(project.id);
+  return date
+    ? <time dateTime={date}>{t("GitHub 最近提交")} {formatDate(date)}</time>
+    : <time>{formatPeriod(project.period)}</time>;
+}
 
 export default function ProjectsPage() {
   const { profile } = CONTENT;
@@ -47,7 +54,7 @@ export default function ProjectsPage() {
               <div className="project-row-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</div>
               <div className="project-row-main">
                 <div className="project-row-meta">
-                  <time>{formatPeriod(project.period)}</time>
+                  <ProjectDate project={project} />
                   <span>{project.role}</span>
                 </div>
                 <h2><a href={localizedHref(`/projects/${project.slug}`)}>{project.name}</a></h2>

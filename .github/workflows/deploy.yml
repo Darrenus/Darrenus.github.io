@@ -36,6 +36,9 @@ jobs:
       - name: Check the corpus is present
         run: test -f public/corpus/index.json || (echo "public/corpus/index.json missing — run 'npm run corpus' and commit it" && exit 1)
 
+      - name: Refresh public project commit dates
+        run: node scripts/refresh-project-activity.mjs
+
       - name: Test content and page rendering
         run: npm test
 

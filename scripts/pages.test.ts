@@ -2,6 +2,10 @@ import assert from "node:assert/strict";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createServer } from "vite";
+import activity from "../content/project-activity.json";
+
+const latestFirst = Object.entries(activity).sort(([, a], [, b]) => b.localeCompare(a)).map(([id]) => id);
+const highlights = ["tickwitness", "bodycraft-oss", "coding-agent-from-scratch", "lumen"];
 
 // Load each locale in a fresh Vite module graph, including the actual page CSS.
 // Route/data checks alone cannot catch exceptions thrown during React rendering.
@@ -19,7 +23,7 @@ for (const language of ["zh", "en"]) {
     const { localizedHref } = await server.ssrLoadModule("/src/i18n.ts");
     const { default: ProjectsPage } = await server.ssrLoadModule("/src/ui/ProjectsPage.tsx");
     const { default: ProjectPage } = await server.ssrLoadModule("/src/ui/ProjectPage.tsx");
-    const { PROJECTS } = await server.ssrLoadModule("/src/content/projects.ts");
+    const { PROJECTS, HOME_PROJECTS } = await server.ssrLoadModule("/src/content/projects.ts");
     const { CONTENT } = await server.ssrLoadModule("/src/content/index.ts");
 
     const blog = renderToStaticMarkup(createElement(BlogPage));
@@ -38,6 +42,11 @@ for (const language of ["zh", "en"]) {
 
     const projects = renderToStaticMarkup(createElement(ProjectsPage));
     assert.match(projects, /id="projects-title"/);
+    const ids = (items: { id: string }[]) => items.map(item => item.id);
+    assert.deepEqual(ids(PROJECTS).filter(id => id in activity), latestFirst);
+    assert.deepEqual(ids(HOME_PROJECTS).slice(0, highlights.length), latestFirst.filter(id => highlights.includes(id)));
+    assert.deepEqual(ids(HOME_PROJECTS).sort(), ids(PROJECTS).sort());
+    assert.equal(projects.match(/<time dateTime=/gi)?.length, latestFirst.length);
     for (const project of PROJECTS) {
       const prefix = language === "en" ? "/en" : "";
       assert.ok(projects.includes(`href="${prefix}/projects/${project.slug}"`));
