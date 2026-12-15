@@ -1,5 +1,5 @@
-import { isEnglish } from "../i18n";
-import { t, localizedHref } from "../i18n";
+import { isEnglish, t, localizedHref } from "../i18n";
+import { xHandle } from "../../content/thoughts.json";
 import type { ReactNode } from "react";
 import { CONTENT } from "../content";
 import "./site-footer.css";
@@ -14,7 +14,7 @@ const icons: Record<string, ReactNode> = {
 
 const socials = [
   ...CONTENT.profile.links.filter(link => link.id === "github" && link.status === "active"),
-  { id: "x", label: "X", url: "https://x.com/HHHer111" },
+  ...(xHandle ? [{ id: "x", label: "X", url: "https://x.com/" + xHandle }] : []),
   { id: "youtube", label: "YouTube", url: "https://www.youtube.com/@RongHe-df4zt" },
   { id: "instagram", label: "Instagram", url: "https://www.instagram.com/hoooooolyrusher/" },
   ...CONTENT.profile.links.filter(link => link.id === "linkedin" && link.status === "active"),
@@ -28,7 +28,7 @@ export default function SiteFooter() {
           <a href={localizedHref("/projects")}>{t("项目")}</a>
           <a href={localizedHref("/resume")}>{t("简历")}</a>
           <a href={localizedHref("/research")}>{t("学术研究")}</a>
-          <a href={localizedHref("/blog")}>{t("杂记")}</a>
+          <a href={localizedHref("/blog")}>{t("思考")}</a>
           <a href={localizedHref("/ragent")}>{t("问 RONG")}</a>
         </nav>
         <div className="site-footer-contact">

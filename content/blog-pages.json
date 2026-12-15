@@ -4,7 +4,9 @@
     "title": "孙宇晨四小时访谈笔记",
     "titleEn": "Notes on Justin Sun’s Four-Hour Interview (Chinese)",
     "category": "访谈笔记",
-    "categoryEn": "Interview notes",
+    "categoryEn": "Interview",
+    "excerpt": "孙宇晨给年轻人的建议有多少经得起推敲？我把四小时对谈拆成 39 段，对照转写稿逐条查证。",
+    "excerptEn": "How much of Justin Sun’s advice to young people holds up? I broke the conversation into 39 parts and checked his claims against the transcript and other sources.",
     "publishedAt": "2026-10-10",
     "href": "/blog/justin-sun-interview-notes.html",
     "sha256": "bca32a2bdb0018dd917685543bb1cb90bb3cd478b85592d32bae75162ee6f269"
@@ -14,7 +16,9 @@
     "title": "Alexandr Wang（汪韬）全景档案",
     "titleEn": "Alexandr Wang: A Comprehensive Profile (Chinese)",
     "category": "人物整理",
-    "categoryEn": "Profile notes",
+    "categoryEn": "Profile",
+    "excerpt": "从离开 MIT、创办 Scale AI 到加入 Meta，我梳理了汪韬的经历，也标出了说法不一的地方。",
+    "excerptEn": "I traced Wang’s path from leaving MIT to founding Scale AI and joining Meta, flagging the places where public accounts disagree.",
     "publishedAt": "2026-10-11",
     "href": "/blog/alexandr-wang-profile.html",
     "sha256": "85259c423bf8c7f6fe17dbc958cec219b9d26fc512eb2affdfa29ca22dcdaa1c"

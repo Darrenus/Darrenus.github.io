@@ -25,7 +25,7 @@ export default function SiteHeader({
               { id: "home", href: "/", label: "Ragent" },
               { id: "projects", href: "/projects", label: t("项目") },
               { id: "research", href: "/research", label: t("学术研究") },
-              { id: "blog", href: "/blog", label: t("杂记") },
+              { id: "blog", href: "/blog", label: t("思考") },
               { id: "resume", href: "/resume", label: t("简历") },
             ] as const
           ).map((item) => (
