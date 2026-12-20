@@ -132,14 +132,16 @@
     },
     "summary": "A command-line coding assistant built without an agent framework. Repository maps, sandbox escape tests and A/A controls put each design decision to the test.",
     "highlights": [
-      "A native tool-calling ReAct loop with seven tools. SEARCH/REPLACE editing uses a four-tier matching chain to handle whitespace and partial-line drift. Shell commands run inside macOS Seatbelt, with boundaries verified by escape tests. About 1,140 lines of core code under 60 tests, 12 of them on sandbox policy.",
+      "A native tool-calling ReAct loop with seven tools. SEARCH/REPLACE editing uses a four-tier matching chain to handle whitespace and partial-line drift. Shell commands run inside macOS Seatbelt, with boundaries verified by escape tests. About 1,900 lines of core code under nearly 250 tests, 12 of them on sandbox policy, with CI on every push.",
       "The repository map uses tree-sitter definitions and references to build a file graph, then personalized PageRank to rank context for the task. Constraining edges by actual Python imports raised edge precision from 32% to 100% without dropping a true edge. IDF-weighted seeds addressed query understanding.",
       "On a 112-file repository, the map reduced task steps by 21% and input tokens by 33%. Read that next to its noise: an A/A arm put the input-token noise floor at about 26%, so the 33% sits only just above it, and at n=1 the figure was +6%. It describes that controlled experiment, not a guarantee.",
+      "Extensions cover project rules and hooks, skills loaded on demand, and a minimal MCP client written without an SDK, each put through a controlled experiment. On-demand skills matched the accuracy of putting every skill in the prompt (23 vs 21 of 30) on 30% fewer tokens; mounting 40 unused MCP tools left accuracy intact but cost up to 107% more tokens.",
+      "Solves 90 of the 94 locally runnable Aider Polyglot exercises (Python, Go, C++) with DeepSeek Flash under an Aider-style two-attempt protocol. Each exercise ran once and the protocol differs slightly from Aider's, so this is not a leaderboard figure. Re-testing the harness switches on four models showed none reversing direction.",
       "The evaluation harness runs an A/A arm by default, putting effects beside their noise floor; this led me to retract an earlier claim. In this architecture, output caps made history compression unnecessary. Sub-agent isolation used 71% more total tokens (184,130 delegated against 107,466 not delegated, a 1.71x ratio) for 22% less main-loop context, with no gain in completion or correctness. Raw traces are committed."
     ],
     "metrics": [
       {
-        "value": "60",
+        "value": "~250",
         "label": "Automated tests",
         "qualifier": "12 of them on sandbox policy"
       },
@@ -289,14 +291,14 @@
     "role": "Independent open-source project",
     "period": {
       "start": "2026.09",
-      "end": "Present"
+      "end": "2026.12"
     },
-    "summary": "An open-source re-implementation of the five-path retrieval I built at SAIC, with per-path score breakdowns and weights treated as a measurable ranking problem rather than a matter of taste. Design complete, implementation in progress.",
+    "summary": "An open-source re-implementation of the five-path retrieval I built at SAIC, with per-path score breakdowns and weights treated as a measurable ranking problem rather than a matter of taste. All five paths now run end to end, evaluated on 407 human-checked questions.",
     "highlights": [
       "Runs filename and path, section title, SQLite FTS5, dense-vector and entity-graph retrieval in parallel. Results merge per file with per-path scores exposed.",
-      "Moves hard-coded scoring parameters into hot-reloadable configuration, so weights can be searched against a labelled evaluation set instead of being fixed in code.",
-      "Index schemas, configuration and ranking metrics (NDCG, MRR, Hit@K) are covered by 17 tests. The pipeline runs offline without an API key.",
-      "The README labels every claim [design] or [built]: no benchmark has run, so this repository reports no measured ranking results. The weight-search method and measured figures from the internal SAIC version belong to that team and are out of scope here."
+      "Moves hard-coded scoring parameters into hot-reloadable configuration, so weights can be tested and adjusted against a labelled evaluation set instead of being fixed in code.",
+      "Indexing, all five paths, scoring, merging and evaluation run end to end under 200+ passing tests, on a laptop and without an API key. The vector and entity-graph paths are built but off by default, because evaluation did not show that adding them to the hand-set weights helps.",
+      "Built 407 human-checked questions over the Chinese Kubernetes docs. On 308 of them, in three fresh test sets, hand-set weights beat equal-weight four-path rank fusion each time (latest NDCG@10 0.746 vs 0.535). Three later changes failed their tests and were not adopted. The weight-search method and measured figures from the internal SAIC version belong to that team; the repository contains none of its code, data, parameters or results, and every figure here comes from public data."
     ],
     "metrics": [
       {
@@ -305,9 +307,9 @@
         "qualifier": "Per-path scores included"
       },
       {
-        "value": "17",
+        "value": "200+",
         "label": "Automated tests",
-        "qualifier": "Offline; no benchmark run yet"
+        "qualifier": "Runs locally, no API key"
       }
     ],
     "links": [
@@ -330,7 +332,7 @@
       "Vector retrieval",
       "Entity graphs",
       "NDCG",
-      "Weak supervision",
+      "Evaluation sets",
       "Parameter search"
     ],
     "visibility": "public"

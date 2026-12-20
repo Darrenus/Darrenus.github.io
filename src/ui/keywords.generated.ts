@@ -67,7 +67,7 @@ export const RESUME_KEYWORDS = [
   "向量检索",
   "实体图谱",
   "NDCG",
-  "弱监督",
+  "评测集构建",
   "参数搜索",
   "FastAPI",
   "SQLAlchemy",
