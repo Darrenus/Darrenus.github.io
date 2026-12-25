@@ -33,7 +33,7 @@ const RUNS: Run[] = [
     suggestions: ["他在上汽做了什么？", "他有哪些代表项目？"],
   })),
   {
-    keywords: ["贺融是谁", "介绍", "who", "allen", "rong"],
+    keywords: ["贺融是谁", "介绍", "who", "rong"],
     reasoning: "先核对个人简介、教育背景与主要工程经历，再提炼职业主线。",
     steps: [
       { name: "retrieve", args: "index:profile 贺融 经历", result: "找到个人简介与经历资料" },

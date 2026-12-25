@@ -34,7 +34,8 @@
 .projects-list { padding: 18px 0 96px; }
 .project-row { display: grid; grid-template-columns: 48px minmax(0, 1fr) 224px; gap: 24px; padding: 38px 0; border-bottom: 1px solid var(--project-line); }
 .project-row-index { color: var(--project-accent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; line-height: 1.6; }
-.project-row-meta { display: flex; align-items: baseline; gap: 18px; margin-bottom: 19px; color: var(--project-muted); font-size: 12px; }
+.project-row-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; margin-bottom: 19px; color: var(--project-muted); font-size: 12px; }
+.project-row-meta .featured-label { font-weight: 500; color: var(--ink); }
 .project-row-meta time { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 .project-row-meta span { color: var(--project-accent); }
 .project-row h2 { margin: 0; font-size: 28px; line-height: 1.25; letter-spacing: 0; font-weight: 680; }

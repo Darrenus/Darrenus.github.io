@@ -13,14 +13,14 @@
   },
   {
     "slug": "alexandr-wang-profile",
-    "title": "Alexandr Wang（汪韬）全景档案",
-    "titleEn": "Alexandr Wang: A Comprehensive Profile (Chinese)",
+    "title": "Alexandr Wang：从 Scale AI 到 Meta",
+    "titleEn": "Alexandr Wang: From Scale AI to Meta (Chinese)",
     "category": "人物整理",
     "categoryEn": "Profile",
-    "excerpt": "从离开 MIT、创办 Scale AI 到加入 Meta，我梳理了汪韬的经历，也标出了说法不一的地方。",
+    "excerpt": "Alexandr Wang 如何从 MIT 退学创业，走到 Meta 的 AI 研究岗位？这篇人物侧写梳理了他的经历，也标出了公开报道中的分歧。",
     "excerptEn": "I traced Wang’s path from leaving MIT to founding Scale AI and joining Meta, flagging the places where public accounts disagree.",
     "publishedAt": "2026-10-11",
     "href": "/blog/alexandr-wang-profile.html",
-    "sha256": "85259c423bf8c7f6fe17dbc958cec219b9d26fc512eb2affdfa29ca22dcdaa1c"
+    "sha256": "14903c0b997263412a90b7ef4cc1381cfbdac74c594923e418c29bef08e3d67f"
   }
 ]

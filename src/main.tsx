@@ -1,5 +1,4 @@
 import { PROJECTS } from "./content/projects";
-import LocaleMetadata from "./ui/LocaleMetadata";
 import { isEnglish } from "./i18n";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
@@ -80,6 +79,5 @@ const page = (() => {
 createRoot(root).render(
   <StrictMode>
     {page}
-    <LocaleMetadata />
   </StrictMode>,
 );

@@ -78,7 +78,7 @@ const retrieve: ToolDef = {
     function: {
       name: "retrieve",
       description:
-        "Search Allen's approved public material with keyword search (BM25). Returns ranked passages, each with a chunk id and document id. This is lexical, not semantic: search for terms likely to appear in the source and reformulate thin queries. Works in Chinese and English.",
+        "Search Rong He's approved public material with keyword search (BM25). Returns ranked passages, each with a chunk id and document id. This is lexical, not semantic: search for terms likely to appear in the source and reformulate thin queries. Works in Chinese and English.",
       parameters: {
         type: "object",
         properties: {
@@ -228,7 +228,7 @@ const webSearch: ToolDef = {
     function: {
       name: "web_search",
       description:
-        "Search the live web for external current information. Do not use it to replace Allen's approved profile facts; the local index is authoritative for his background.",
+        "Search the live web for external current information. Do not use it to replace Rong He's approved profile facts; the local index is authoritative for his background.",
       parameters: {
         type: "object",
         properties: {
@@ -351,7 +351,7 @@ const githubActivity: ToolDef = {
     function: {
       name: "github_activity",
       description:
-        "List Allen's public, non-fork repositories from GitHub, ordered by recent pushes. Use it for current public coding activity.",
+        "List Rong He's public, non-fork repositories from GitHub, ordered by recent pushes. Use it for current public coding activity.",
       parameters: {
         type: "object",
         properties: {},
@@ -439,7 +439,7 @@ async function resolveRepo(
     const [owner, name] = parts as [string, string];
     if (!GITHUB_ACCOUNTS.includes(owner as (typeof GITHUB_ACCOUNTS)[number])) {
       return {
-        error: `This tool only reads Allen's approved accounts (${GITHUB_ACCOUNTS.join(", ")}). "${owner}" is not one of them.`,
+        error: `This tool only reads Rong He's approved accounts (${GITHUB_ACCOUNTS.join(", ")}). "${owner}" is not one of them.`,
       };
     }
     if (DENY_REPOS.has(name)) return { error: repoDenied(name) };
@@ -473,7 +473,7 @@ const repoTree: ToolDef = {
     function: {
       name: "github_repo_tree",
       description:
-        "List files and directories in one of Allen's public repositories. Use it to find a path before calling github_read_file.",
+        "List files and directories in one of Rong He's public repositories. Use it to find a path before calling github_read_file.",
       parameters: {
         type: "object",
         properties: {
@@ -553,7 +553,7 @@ const readFile: ToolDef = {
     function: {
       name: "github_read_file",
       description:
-        "Read one file from one of Allen's public repositories. Quote only the relevant parts and name the path.",
+        "Read one file from one of Rong He's public repositories. Quote only the relevant parts and name the path.",
       parameters: {
         type: "object",
         properties: {
@@ -623,7 +623,7 @@ const grepRepo: ToolDef = {
     function: {
       name: "github_grep",
       description:
-        "Search one of Allen's public repositories for literal text and return matching files and line numbers. Use this before github_read_file when the path is unknown.",
+        "Search one of Rong He's public repositories for literal text and return matching files and line numbers. Use this before github_read_file when the path is unknown.",
       parameters: {
         type: "object",
         properties: {
@@ -733,7 +733,7 @@ const readPull: ToolDef = {
     function: {
       name: "github_pull",
       description:
-        "Read a pull request from one of Allen's public repositories, including its description, discussion and changed files.",
+        "Read a pull request from one of Rong He's public repositories, including its description, discussion and changed files.",
       parameters: {
         type: "object",
         properties: {

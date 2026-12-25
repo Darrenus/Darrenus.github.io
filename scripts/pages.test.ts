@@ -44,8 +44,8 @@ for (const language of ["zh", "en"]) {
     assert.match(projects, /id="projects-title"/);
     const ids = (items: { id: string }[]) => items.map(item => item.id);
     assert.deepEqual(ids(PROJECTS).filter(id => id in activity), latestFirst);
-    assert.deepEqual(ids(HOME_PROJECTS).slice(0, highlights.length), latestFirst.filter(id => highlights.includes(id)));
-    assert.deepEqual(ids(HOME_PROJECTS).sort(), ids(PROJECTS).sort());
+    assert.deepEqual(ids(HOME_PROJECTS), latestFirst.filter(id => highlights.includes(id)));
+    assert.deepEqual(ids(HOME_PROJECTS).sort(), [...highlights].sort());
     assert.equal(projects.match(/<time dateTime=/gi)?.length, latestFirst.length);
     for (const project of PROJECTS) {
       const prefix = language === "en" ? "/en" : "";

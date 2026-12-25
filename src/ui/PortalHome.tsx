@@ -5,7 +5,7 @@ import { hasModel } from "../agent/config";
 import { chatReveal } from "./earth-navigation";
 import { HOME_PROJECTS } from "../content/projects";
 import { t, localizedHref } from "../i18n";
-import LanguageSwitch from "./LanguageSwitch";
+import SiteHeader from "./SiteHeader";
 import {
   lazy,
   memo,
@@ -65,14 +65,6 @@ export default function PortalHome() {
       if (motion.matches) setPaused(true);
     };
     motion.addEventListener("change", changeMotion);
-    document.title = "Rong He";
-    document.querySelector('meta[property="og:title"]')?.setAttribute("content", "Rong He");
-    document
-      .querySelector<HTMLMetaElement>('meta[name="description"]')
-      ?.setAttribute(
-        "content",
-        t("贺融的个人空间。探索 AI Agent、工业算法与产品设计。"),
-      );
     return () => motion.removeEventListener("change", changeMotion);
   }, []);
   const close = () => {
@@ -107,31 +99,7 @@ export default function PortalHome() {
       )}
       <div className="earth-vignette" aria-hidden="true" />
       <ChatParticles active={!chatHidden && !opened && placeSelection === undefined} />
-      <header className="earth-header">
-        <a className="earth-logo" href={localizedHref("/")} aria-label={t("SpaceR 首页")}>
-          <span className="earth-logo-mark" aria-hidden="true">
-            ⊕
-          </span>{" "}
-          SpaceR
-        </a>
-        <span className="earth-header-caption">{t("贺融的个人空间")}</span>
-        <nav aria-label={t("主导航")}>
-          <a href={localizedHref("/projects")}>
-            {t("项目")}<span aria-hidden="true">↗</span>
-          </a>
-          <a href={localizedHref("/research")}>
-            {t("学术研究")}<span aria-hidden="true">↗</span>
-          </a>
-          <a href={localizedHref("/blog")}>
-            {t("思考")}<span aria-hidden="true">↗</span>
-          </a>
-          <a href={localizedHref("/resume")}>
-            {t("简历")}<span aria-hidden="true">↗</span>
-          </a>
-          <a href={localizedHref("#site-footer")}>{t("联系")}<span aria-hidden="true">↓</span></a>
-        </nav>
-        <LanguageSwitch />
-      </header>
+      <SiteHeader current="home" />
       <EarthPlacesDialog
         selection={placeSelection}
         onSelect={setPlaceSelection}
@@ -142,6 +110,7 @@ export default function PortalHome() {
         <span>curiosity / reasoning / attention / feeling / taste</span>
       </div>
       <section
+        id="main-content"
         ref={chatPanel}
         className="home-chat-panel"
         aria-label={t("与 Ask RONG 对话")}
@@ -169,16 +138,15 @@ export default function PortalHome() {
       </button>
       <button
         className="earth-explore"
-        aria-label={t("探索我的工作")}
+        aria-label={t("精选项目")}
         onClick={open}
         ref={openButton}
       >
         <span className="earth-explore-orbit" aria-hidden="true">
           <span>↗</span>
         </span>
-        <span>
-          {t("探索我的工作")}<small>{t("精选项目")}</small>
-        </span>
+        <span className="work-label">{t("精选项目")}</span>
+        <span className="work-label-short">{t("作品")}</span>
       </button>
       </div>
       <footer className="earth-footer">
@@ -195,7 +163,7 @@ export default function PortalHome() {
                 : t("球体上向上滚动探索，向下滚动返回")}
           </span>
         </div>
-        <div className="earth-controls" aria-label={t("地球视角控制")}>
+        <div className={zoom > 0.99 ? "earth-controls is-compact" : "earth-controls"} aria-label={t("地球视角控制")}>
           <button
             onClick={() => controls.current?.zoomBy(-0.18)}
             aria-label={t("缩小地球")}

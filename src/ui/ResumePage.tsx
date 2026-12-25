@@ -82,14 +82,7 @@ export default function ResumePage() {
   useEffect(() => {
     // The static HTML has no résumé sections until React mounts.
     document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
-    document.title = t("简历 · Rong He");
-    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    description?.setAttribute("content", profile.site.description);
-    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    canonical?.setAttribute("href", `https://${profile.site.domain}/resume`);
-    document.querySelector<HTMLMetaElement>('meta[property="og:title"]')?.setAttribute("content", t("简历 · Rong He"));
-    document.querySelector<HTMLMetaElement>('meta[property="og:url"]')?.setAttribute("content", `https://${profile.site.domain}/resume`);
-  }, [profile.site.description, profile.site.domain, profile.site.wordmark, resume.meta.title]);
+  }, []);
 
   return (
     <div className="resume-page">
@@ -100,7 +93,7 @@ export default function ResumePage() {
           <div className="resume-container resume-hero-grid">
             <div>
               <p className="resume-kicker">{resume.meta.versionLabel} · {resume.meta.updatedAt}</p>
-              <h1 id="resume-title">{profile.person.name}<span>{profile.person.preferredName}</span></h1>
+              <h1 id="resume-title">{profile.person.name}{!isEnglish && <span>{profile.person.englishName}</span>}</h1>
               <p className="resume-tagline">{resume.overview.tagline}</p>
               <p className="resume-current">{profile.person.current}</p>
             </div>

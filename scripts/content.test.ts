@@ -12,7 +12,7 @@ assert.equal(content.profile.site.domain, "rong.bio");
 assert.equal(content.profile.site.repository, "Darrenus/Darrenus.github.io");
 assert.equal(content.profile.site.routes.resume, "/resume");
 assert.equal(content.profile.site.routes.resumePdf, "/resume-zh.pdf");
-assert.equal(content.profile.person.preferredName, "Allen");
+assert.equal(content.profile.person.preferredName, "Rong He");
 assert.equal(content.profile.links.find((link) => link.id === "primary-email")?.display, "hanserong@u.nus.edu");
 assert.ok(content.resume.projects.some(project => project.slug === "coding-agent-from-scratch"));
 assert.ok(content.resume.projects.some(project => project.slug === "bodycraft-oss"));

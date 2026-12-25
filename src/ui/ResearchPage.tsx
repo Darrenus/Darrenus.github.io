@@ -2,31 +2,11 @@ import { isEnglish } from "../i18n";
 import { formatDate } from "../i18n";
 import { t, localizedHref } from "../i18n";
 import SiteFooter from "./SiteFooter";
-import { useEffect } from "react";
 import SiteHeader from "./SiteHeader";
 import { PUBLICATIONS } from "../content/research";
 import "./research.css";
 
 export default function ResearchPage() {
-  useEffect(() => {
-    document.title = t("学术研究 · Rong He");
-    const metadata = {
-      description: t("贺融的论文与公开研究记录，以及 arXiv、Zenodo 原文入口。"),
-      "og:title": t("学术研究 · Rong He"),
-      "og:description":
-        t("贺融的论文与公开研究记录，以及 arXiv、Zenodo 原文入口。"),
-      "og:url": "https://rong.bio/research",
-    };
-    for (const [name, content] of Object.entries(metadata))
-      document
-        .querySelector(
-          `meta[${name.startsWith("og:") ? "property" : "name"}="${name}"]`,
-        )
-        ?.setAttribute("content", content);
-    document
-      .querySelector('link[rel="canonical"]')
-      ?.setAttribute("href", "https://rong.bio/research");
-  }, []);
   return (
     <div className="research-page">
       <SiteHeader current="research" />

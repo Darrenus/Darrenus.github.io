@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "site": {
-    "title": "RONG Ragent",
+    "title": "贺融 / Rong He",
     "wordmark": "RONG",
     "language": "zh-CN",
     "domain": "rong.bio",
     "repository": "Darrenus/Darrenus.github.io",
     "version": "V1.0.0",
-    "description": "关于贺融的个人 AI 助手，介绍他的 AI 应用开发、Agent 工程和工业算法经历。",
+    "description": "我从零写了一个编程 Agent，也做量化研究。为了让别人能复核我的实验结果，我开发了 TickWitness。",
     "routes": {
       "home": "/",
       "ragent": "/ragent",
@@ -18,8 +18,8 @@
   },
   "person": {
     "name": "贺融",
-    "preferredName": "Allen",
-    "englishName": "ALLEN HE",
+    "preferredName": "Rong He",
+    "englishName": "Rong He",
     "location": "新加坡",
     "headline": "AI 应用开发",
     "current": "新加坡国立大学软件工程技术硕士在读"

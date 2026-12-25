@@ -17,12 +17,9 @@ function projectDate(project: ProjectEntry) {
 // period for work without a public repository. Never reorder the résumé.
 export const PROJECTS = [...catalog].sort((a, b) => projectDate(b).localeCompare(projectDate(a)));
 
-// Keep the homepage focused on representative work. The stable sort preserves
-// recency within each group and keeps every project reachable in the selector.
+// Feature a small selection in the same order as the complete catalog.
 const highlights = new Set(["tickwitness", "bodycraft-oss", "coding-agent-from-scratch", "lumen"]);
-export const HOME_PROJECTS = [...PROJECTS].sort((a, b) =>
-  Number(highlights.has(b.id)) - Number(highlights.has(a.id))
-);
+export const HOME_PROJECTS = PROJECTS.filter(project => highlights.has(project.id));
 
 const localDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Singapore" });
 export function projectCommitDate(id: string) {

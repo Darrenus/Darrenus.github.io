@@ -60,7 +60,8 @@ assert.ok(!("summary" in firstPost));
 for (const page of standalonePages) {
   assert.match(page.href, /^\/blog\/[a-z0-9-]+\.html$/);
   const original = readFileSync(new URL(`../public${page.href}`, import.meta.url));
-  assert.equal(createHash("sha256").update(original).digest("hex"), page.sha256, "Standalone HTML must remain byte-for-byte unchanged");
+  assert.doesNotMatch(original.toString("utf8"), /按你的要求|按您的要求/);
+  assert.equal(createHash("sha256").update(original).digest("hex"), page.sha256, "Standalone article differs from its reviewed version");
   assert.equal(BLOG_ENTRIES.find(entry => entry.slug === page.slug)?.href, page.href);
   assert.equal(localizedHref(page.href, "en"), page.href, "Both languages link directly to the original HTML");
 }

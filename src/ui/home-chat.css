@@ -2,7 +2,7 @@
 .home-chat-panel {
   position: absolute;
   z-index: 2;
-  top: clamp(110px, 15svh, 165px);
+  top: clamp(106px, 15svh, 170px);
   left: 50%;
   width: min(720px, calc(100% - 160px));
   opacity: var(--chat-reveal);
@@ -22,21 +22,24 @@
   font-family: var(--sans);
 }
 .earth-page .home-agent::before { display: none; }
+.home-intro { text-align:center; margin-bottom:clamp(14px, 2.5svh, 30px); }
+.home-intro h1 { margin:0; color:#f0f4f9; font-size:clamp(38px, 4vw, 52px); line-height:1.23; font-weight:500; letter-spacing:-.035em; }
+.home-intro h1 span { color:#89bce0; }
+.home-intro p { max-width:560px; margin:16px auto 0; color:#c1cbd7; font-size:18px; line-height:1.75; text-wrap:balance; }
+.home-intro a { color:#a9d5f4; text-decoration:underline; text-decoration-color:#89bce052; text-underline-offset:4px; white-space:nowrap; }
+.home-intro a:hover { color:#eff7ff; text-decoration-color:currentColor; }
 .home-agent-toolbar { display: flex; align-items: center; justify-content: space-between; min-height: 40px; gap: 16px; }
-.home-agent-label { color: #89bce0; font: 12px var(--mono); letter-spacing: .12em; }
+.home-agent-label { color: #89bce0; font: 14px var(--mono); letter-spacing: .07em; }
 .home-agent-actions { display: flex; align-items: center; gap: 16px; }
 .earth-page .home-agent .new-conversation { font-size: 12px; }
 .earth-page .home-agent .landing { padding: 4px 0 0; justify-content: flex-start; }
-.earth-page .home-agent .question-eyebrow { display: none; }
-.earth-page .home-agent .h1 { font-size: clamp(28px, 3vw, 38px); line-height: 1.3; margin: 6px 0 12px; }
-.earth-page .home-agent .question-intro { margin: 0 0 24px; font-size: 13px; line-height: 1.65; }
 .earth-page .home-agent .composer { position: relative; isolation: isolate; background: #10151dcc; border: 1px solid #b7c9df22; border-radius: 18px; box-shadow: inset 0 1px #e8edf205, 0 16px 48px #0002; transition: border-color 320ms cubic-bezier(.22,1,.36,1), background 320ms ease, box-shadow 320ms ease; padding: 15px 16px 15px 20px; }
 .earth-page .home-agent .composer:focus-within { border-color: #89bce078; box-shadow: 0 0 0 3px #89bce008, 0 16px 48px #0002; }
-.earth-page .home-agent .composer textarea { min-width: 0; font-size: 16px; line-height: 1.65; max-height: 110px; }
+.earth-page .home-agent .composer textarea { min-height:42px; min-width: 0; font-size: 16px; line-height: 1.65; max-height: 110px; }
 .earth-page .home-agent .iconbtn { background: #89bce01a; color: #a9cde7; border: 1px solid #89bce029; border-radius: 13px; width: 44px; height: 44px; transition: color 220ms ease, background 220ms ease, border-color 220ms ease; }
 .earth-page .home-agent .suggestions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; margin-top: 0; }
-.earth-page .home-agent .chip { font-size: 12px; min-height: 44px; border: 0; display: inline-flex; align-items: center; gap: 6px; line-height: 1.5; text-align: left; backdrop-filter: none; -webkit-backdrop-filter: none; }
-.earth-page .home-agent .question-mode { font-size: 10px; margin: 12px 0 0; line-height: 1.5; }
+.earth-page .home-agent .chip { color:#bdc6d1; font-size: 14px; min-height: 44px; border: 0; display: inline-flex; align-items: center; gap: 6px; line-height: 1.5; text-align: left; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.earth-page .home-agent .question-mode { font-size: 12px; margin: 4px 0 0; line-height: 1.5; }
 .earth-page .home-agent.has-conversation { height: clamp(330px, 52svh, 490px); border: 1px solid #b7c9df22; border-radius: 16px; background: #0c1119f5; box-shadow: 0 16px 64px #0003; display: flex; flex-direction: column; overflow: hidden; }
 .home-agent.has-conversation .home-agent-toolbar { padding: 6px 18px; border-bottom: 1px solid #b7c9df14; flex-shrink: 0; }
 .earth-page .home-agent .chat { min-height: 0; }
@@ -44,40 +47,53 @@
 .earth-page .home-agent .thread { gap: 24px; }
 .earth-page .home-agent .dock { padding: 10px 14px 12px; background: #0c1119; }
 .earth-page .home-agent .composer--dock { padding: 8px 10px 8px 14px; border-radius: 10px; }
-.earth-page .home-agent .footnote { margin-top: 8px; font-size: 10px; line-height: 1.5; }
+.earth-page .home-agent .footnote { margin-top: 8px; font-size: 12px; line-height: 1.5; }
 .earth-page .home-agent .prose { font-size: 14px; }
-.home-view-toggle { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 18px; border: 1px solid #89bce045; border-radius: 24px; background: #090c10e8; color: #bdc9d7; font: 12px var(--sans); cursor: pointer; white-space: nowrap; }
+.home-view-toggle { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 18px; border: 1px solid #89bce045; border-radius: 24px; background: #090c10e8; color: #bdc9d7; font: 14px var(--sans); cursor: pointer; white-space: nowrap; }
 .home-view-toggle:hover { border-color: #89bce0; color: #e8edf2; }
 .home-view-toggle:disabled { opacity: .5; cursor: wait; }
 /* Keep the controls away from the conversation and give touch users native page scrolling. */
 .earth-page .earth-canvas { touch-action: pan-y; }
+.earth-controls.is-compact > :not(.earth-pause) { display:none; }
+.earth-page .earth-instructions, .earth-page .earth-location small { font-size:12px; }
+.earth-page .work-label, .earth-page .earth-places-open { font-size:14px; }
+.earth-page .work-label-short { display:none; }
 .earth-page .earth-explore-orbit { width: 42px; height: 42px; }
-.earth-page .earth-explore small { display: none; }
 .earth-page .earth-side-label { opacity: calc(1 - var(--chat-reveal)); }
 .earth-page .earth-fallback { width: min(1100px, 150vw); height: min(1100px, 150vw); left: 50%; top: 68%; transform: translateX(-50%); }
 @media (max-width: 1000px) {
-  .home-chat-panel { top: 150px; width: min(660px, calc(100% - 80px)); }
+  .home-chat-panel { width:min(660px, calc(100% - 48px)); }
   .earth-page .earth-location { display: none; }
   .earth-page .earth-footer { justify-content: center; }
-  .earth-page .earth-explore > span:last-child { display: none; }
+  .earth-page .earth-explore { gap:10px; }
+  .earth-page .earth-explore-orbit { display:none; }
 }
 @media (max-width: 760px) {
-  .home-chat-panel { width: calc(100% - 40px); top: 142px; }
+  .home-chat-panel { width:calc(100% - 40px); top:clamp(92px, 14svh, 142px); }
+  .home-intro h1 { font-size:clamp(30px, 8vw, 38px); }
+  .home-intro p { font-size:16px; margin-top:12px; }
+  .earth-page .home-agent .chip { font-size:13px; padding-inline:0; }
   .earth-page .earth-footer { padding: 0 20px 20px; gap: 10px; }
   .earth-page .earth-instructions { display: none; }
-  .earth-page .home-agent .h1 { font-size: 28px; }
-  .earth-page .home-agent .question-intro { font-size: 12px; margin-bottom: 18px; }
   .earth-page .home-agent .suggestions { gap: 0 14px; }
-  .earth-page .home-agent .chip { font-size: 11px; }
   .earth-page .home-agent.has-conversation { height: min(440px, 51svh); min-height: 290px; }
   .earth-page .home-agent .scroll { padding: 12px 14px; }
 }
-@media (max-width: 480px) {
-  .home-chat-panel { top: 176px; }
-  .earth-page .home-agent .h1 { font-size: 26px; }
-  .earth-page .home-agent .question-intro { max-width: 290px; }
-  .earth-page .home-agent .suggestions { justify-content: flex-start; gap: 0 14px; }
-  .earth-page .home-agent .question-mode { text-align: left; }
+@media (max-width:480px) {
+  .home-intro p { max-width:355px; }
+  .home-intro br { display:none; }
+  .earth-page .home-agent .suggestions { gap:0 12px; }
+  .earth-page .home-agent .chip { gap:0; }
+  .home-agent .chip .suggestion-arrow { display:none; }
+  .earth-page .home-agent:not(.has-conversation) .composer { padding:10px 12px 10px 16px; }
+}
+@media (min-width:761px) and (max-height:795px) {
+  .home-chat-panel { top:clamp(88px, 13svh, 103px); }
+  .home-intro { margin-bottom:10px; }
+  .home-intro h1 { font-size:42px; }
+  .home-intro p { margin-top:10px; line-height:1.6; }
+  .home-agent:not(.has-conversation) .composer-wrap { gap:4px; }
+  .earth-page .home-agent:not(.has-conversation) .composer { padding-block:10px; }
 }
 @media (max-height: 700px) {
   .earth-page { min-height: 700px; }
@@ -96,16 +112,16 @@ body:has(.earth-page), .earth-page { overflow-anchor: none; }
 .home-orbit-actions .earth-places-open { justify-self: start; }
 .home-orbit-actions .earth-explore { justify-self: end; }
 @media (max-width: 760px) {
-  .home-orbit-actions { bottom: 82px; padding-inline: 20px; gap: 8px; }
-  .earth-page .home-orbit-actions .earth-places-open { font-size: 10px; padding: 10px 8px; min-height: 44px; }
-  .home-orbit-actions .earth-places-open span { display: none; }
-  .home-orbit-actions .home-view-toggle { font-size: 11px; padding-inline: 10px; gap: 6px; }
+  .home-orbit-actions { bottom: 82px; padding-inline: 14px; gap: 8px; }
+  .earth-page .home-orbit-actions .earth-places-open { font-size: 13px; min-height: 44px; }
+  .home-orbit-actions .earth-places-open span, .earth-page .work-label { display:none; }
+  .earth-page .earth-explore .work-label-short { display:block; font-size:13px; }
+  .earth-page .earth-explore { border:1px solid #89bce045; background:#090c10e8; border-radius:24px; min-height:44px; padding:10px 12px; }
+  .earth-page .home-orbit-actions .earth-places-open { background:#090c10e8; padding:10px 12px; }
+  .home-orbit-actions .home-view-toggle { font-size: 13px; padding-inline: 10px; gap: 6px; }
 }
 @media (max-width: 480px) and (max-height: 700px) {
   .earth-page { min-height: 740px; }
-  .home-chat-panel { top: 176px; }
-  .earth-page .home-agent .question-intro { display: none; }
-  .earth-page .home-agent .h1 { margin-bottom: 20px; }
 }
 
 /* The homepage uses cool silver; champagne remains reserved for place markers. */
@@ -127,9 +143,7 @@ body:has(.earth-page), .earth-page { overflow-anchor: none; }
   --btn-hover: #24394d;
   --btn-active: #182533;
 }
-.earth-page .home-agent .tilt { color: #d2dce7; font-weight: 400; }
 .earth-page .home-agent .user-bubble { background: #1a2430; border-color: #a9b7c71a; border-radius: 12px; }
-.earth-page .home-agent .h1 { letter-spacing: -.025em; font-weight: 400; }
 .earth-page .home-agent .composer textarea::placeholder { color: #8b95a3; }
 .earth-page .home-agent .composer textarea,
 .earth-page .home-agent .composer > button { position: relative; z-index: 1; }

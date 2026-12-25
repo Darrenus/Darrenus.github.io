@@ -1,21 +1,10 @@
-import { isEnglish } from "../i18n";
 import { t, localizedHref } from "../i18n";
-import { useEffect } from "react";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
 import "./legal.css";
 
 export default function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
   const title = kind === "privacy" ? t("隐私政策") : t("使用条款");
-  useEffect(() => {
-    document.title = `${title} · Rong He`;
-    document.querySelector('link[rel="canonical"]')?.setAttribute("href", `https://rong.bio/${kind}`);
-    document.querySelector('meta[name="description"]')?.setAttribute("content", (isEnglish ? `${title}: site features, data handling and use of rong.bio.` : `${title}：rong.bio 的网站功能、数据处理与使用说明。`));
-    document.querySelector('meta[property="og:title"]')?.setAttribute("content", `${title} · Rong He`);
-    document.querySelector('meta[property="og:url"]')?.setAttribute("content", `https://rong.bio/${kind}`);
-    document.querySelector('meta[property="og:description"]')?.setAttribute("content", (isEnglish ? `${title}: site features, data handling and use of rong.bio.` : `${title}：rong.bio 的网站功能、数据处理与使用说明。`));
-  }, [kind, title]);
-
   return (
     <div className="legal-page">
       <SiteHeader />

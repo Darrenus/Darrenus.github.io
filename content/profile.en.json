@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "site": {
-    "title": "RONG Ragent",
+    "title": "Rong He",
     "wordmark": "RONG",
     "language": "en",
     "domain": "rong.bio",
     "repository": "Darrenus/Darrenus.github.io",
     "version": "V1.0.0",
-    "description": "Rong He — software engineer working on AI agents, retrieval systems and reproducible evaluation.",
+    "description": "I built a coding agent from scratch and created TickWitness so others can verify the results of my quantitative research.",
     "routes": {
       "home": "/",
       "ragent": "/ragent",
@@ -18,7 +18,7 @@
   },
   "person": {
     "name": "Rong He",
-    "preferredName": "Allen",
+    "preferredName": "Rong He",
     "englishName": "Rong He",
     "location": "Singapore",
     "headline": "AI application development",

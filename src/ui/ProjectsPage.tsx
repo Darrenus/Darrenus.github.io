@@ -1,8 +1,7 @@
-import { PROJECTS, projectCommitDate } from "../content/projects";
+import { HOME_PROJECTS, PROJECTS, projectCommitDate } from "../content/projects";
 import { t, localizedHref, formatDate } from "../i18n";
 import SiteFooter from "./SiteFooter";
-import { useEffect } from "react";
-import { CONTENT, formatPeriod, type ProjectEntry } from "../content";
+import { formatPeriod, type ProjectEntry } from "../content";
 import { ProjectLinks, ProjectSiteHeader, ProjectTags } from "./project-ui";
 import "./projects.css";
 
@@ -14,35 +13,13 @@ function ProjectDate({ project }: { project: ProjectEntry }) {
 }
 
 export default function ProjectsPage() {
-  const { profile } = CONTENT;
-
-  useEffect(() => {
-    document.title = t("项目 · Rong He");
-    document.querySelector<HTMLMetaElement>('meta[name="description"]')?.setAttribute(
-      "content",
-      t("贺融的 AI 应用开发、算法与产品设计项目。"),
-    );
-    document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.setAttribute(
-      "href",
-      `https://${profile.site.domain}/projects`,
-    );
-    document.querySelector<HTMLMetaElement>('meta[property="og:title"]')?.setAttribute(
-      "content",
-      t("项目 · Rong He"),
-    );
-    document.querySelector<HTMLMetaElement>('meta[property="og:url"]')?.setAttribute(
-      "content",
-      `https://${profile.site.domain}/projects`,
-    );
-  }, [profile.site.domain, profile.site.wordmark]);
-
   return (
     <div className="projects-page">
       <ProjectSiteHeader current="projects" />
       <main id="main-content">
         <section className="projects-hero" aria-labelledby="projects-title">
           <div className="projects-container">
-            <p className="projects-eyebrow">{t("精选项目")}</p>
+            <p className="projects-eyebrow">{t("全部项目")} · {PROJECTS.length}</p>
             <h1 id="projects-title">{t("项目")}</h1>
             <p>{t("围绕 AI Agent、算法系统、产品体验与智能硬件的公开项目记录。")}</p>
           </div>
@@ -54,6 +31,7 @@ export default function ProjectsPage() {
               <div className="project-row-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</div>
               <div className="project-row-main">
                 <div className="project-row-meta">
+                  {HOME_PROJECTS.includes(project) && <span className="featured-label">{t("精选")}</span>}
                   <ProjectDate project={project} />
                   <span>{project.role}</span>
                 </div>

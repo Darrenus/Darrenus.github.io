@@ -1,6 +1,6 @@
 import { isEnglish } from "../i18n";
 import { t, localizedHref } from "../i18n";
-import { Fragment, useEffect, type ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { blogDate, type BlogPost, type BlogSpan } from "../content/blog";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
@@ -20,21 +20,6 @@ function RichText({ spans }: { spans: BlogSpan[] }) {
 }
 
 export default function BlogPostPage({ post }: { post: BlogPost }) {
-  useEffect(() => {
-    document.title = `${post.title} · Rong He`;
-    const metadata = {
-      description: post.title,
-      "og:title": `${post.title} · Rong He`,
-      "og:description": post.title,
-      "og:url": `https://rong.bio/blog/${post.slug}`,
-      "og:type": "article",
-    };
-    for (const [name, content] of Object.entries(metadata)) {
-      document.querySelector(`meta[${name.startsWith("og:") ? "property" : "name"}="${name}"]`)?.setAttribute("content", content);
-    }
-    document.querySelector('link[rel="canonical"]')?.setAttribute("href", `https://rong.bio/blog/${post.slug}`);
-  }, [post]);
-
   return (
     <div className="research-page blog-post-page">
       <SiteHeader current="blog" />

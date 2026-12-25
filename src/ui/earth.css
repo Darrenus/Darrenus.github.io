@@ -72,62 +72,6 @@
     ),
     linear-gradient(90deg, #090c1066, transparent 30%);
 }
-.earth-header {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  padding: 30px 44px;
-  display: flex;
-  align-items: center;
-  gap: 48px;
-  z-index: 4;
-}
-.earth-logo {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--space-ink);
-  font-size: 17px;
-  letter-spacing: 0.12em;
-  font-weight: 500;
-}
-.earth-logo-mark {
-  color: var(--space-brass);
-  font-weight: 400;
-  font-size: 28px;
-  line-height: 1;
-}
-.earth-header-caption {
-  font: 9px var(--mono);
-  letter-spacing: 0.2em;
-  color: #8b95a3;
-}
-.earth-header nav {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 32px;
-}
-.earth-header nav a {
-  color: #bdc6d1;
-  font-size: 12px;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.earth-header nav a span {
-  color: #7e8a99;
-}
-.earth-header nav a:hover {
-  color: var(--space-ink);
-}
-.earth-header .earth-ask {
-  padding: 0 20px;
-  border: 1px solid #a9b7c740;
-  border-radius: 40px;
-}
 .earth-side-label {
   position: absolute;
   top: 50%;
@@ -195,7 +139,7 @@
   transform: translateY(calc(var(--journey) * -14vh));
   transition: color 220ms;
 }
-.earth-explore > span:last-child {
+.earth-explore > .work-label {
   font-size: 12px;
   letter-spacing: 0.05em;
 }
@@ -512,9 +456,6 @@
   }
 }
 @media (max-width: 1000px) {
-  .earth-header-caption {
-    display: none;
-  }
   .earth-identity {
     left: 7%;
     bottom: 23%;
@@ -537,30 +478,6 @@
 @media (max-width: 600px) {
   .earth-page {
     min-height: 480px;
-  }
-  .earth-header {
-    padding: 18px 22px;
-    gap: 16px;
-  }
-  .earth-logo {
-    font-size: 14px;
-    gap: 6px;
-  }
-  .earth-logo-mark {
-    font-size: 24px;
-  }
-  .earth-header nav {
-    gap: 18px;
-  }
-  .earth-header nav a {
-    font-size: 11px;
-    gap: 4px;
-  }
-  .earth-header nav a:not(.earth-ask) span {
-    display: none;
-  }
-  .earth-header .earth-ask {
-    padding: 0 12px;
   }
   .earth-side-label {
     display: none;
@@ -597,7 +514,7 @@
     padding: 8px;
     transform: translateY(calc(var(--journey) * -22vh));
   }
-  .earth-explore > span:last-child {
+  .earth-explore > .work-label {
     display: none;
   }
   .earth-explore-orbit {
@@ -655,9 +572,6 @@
   }
   .earth-overline {
     margin-bottom: 16px;
-  }
-  .earth-header {
-    padding-block: 18px;
   }
   .earth-footer {
     padding-block: 20px;
@@ -974,9 +888,6 @@
 }
 
 @media (max-width:480px) {
- .earth-header { flex-wrap:wrap; gap:4px; padding-top:16px; }
- .earth-header nav { width:100%; justify-content:space-between; gap:12px; margin-top:6px; }
- .earth-header nav a { white-space:nowrap; }
  .earth-places-open { top:126px; }
  .earth-near-caption { top:27%; }
 }
@@ -985,14 +896,9 @@
 
 html:has(.earth-page) { scroll-padding-top:0; }
 @media (min-width: 481px) and (max-width: 760px) {
-  .earth-header { flex-wrap: wrap; gap: 4px; padding-top: 16px; }
-  .earth-header nav { width: 100%; justify-content: space-between; gap: 12px; margin-top: 8px; }
-  .earth-header nav a { white-space: nowrap; }
   .earth-places-open { top: 126px; }
 }
 @media (max-width: 480px) {
-  .earth-header nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 12px; }
-  .earth-header nav a { justify-content: center; }
   .earth-places-open { top: 168px; }
   .earth-near-caption { top: 32%; }
 }

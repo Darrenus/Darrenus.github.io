@@ -1,7 +1,6 @@
 import { t, localizedHref } from "../i18n";
 import SiteFooter from "./SiteFooter";
-import { useEffect } from "react";
-import { CONTENT, formatPeriod, type ProjectEntry } from "../content";
+import { formatPeriod, type ProjectEntry } from "../content";
 import { ProjectLinks, ProjectSiteHeader, ProjectTags } from "./project-ui";
 import "./projects.css";
 
@@ -28,23 +27,7 @@ function DetailSection({ project }: { project: ProjectEntry }) {
 }
 
 export default function ProjectPage({ project }: { project: ProjectEntry }) {
-  const { profile } = CONTENT;
   const detail = project.detail;
-
-  useEffect(() => {
-    const pageTitle = `${project.name} · Rong He`;
-    document.title = pageTitle;
-    document.querySelector<HTMLMetaElement>('meta[name="description"]')?.setAttribute("content", project.summary);
-    document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.setAttribute(
-      "href",
-      `https://${profile.site.domain}/projects/${project.slug}`,
-    );
-    document.querySelector<HTMLMetaElement>('meta[property="og:title"]')?.setAttribute("content", pageTitle);
-    document.querySelector<HTMLMetaElement>('meta[property="og:url"]')?.setAttribute(
-      "content",
-      `https://${profile.site.domain}/projects/${project.slug}`,
-    );
-  }, [profile.site.domain, profile.site.wordmark, project.name, project.slug, project.summary]);
 
   return (
     <div className="projects-page">

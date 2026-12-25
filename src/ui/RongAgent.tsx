@@ -10,7 +10,6 @@ import { t, localizedHref } from "../i18n";
 import {
   useCallback,
   useEffect,
-  useMemo,
   useReducer,
   useRef,
   useState,
@@ -45,6 +44,8 @@ const SEED_QUESTIONS = [
   t("他如何设计 coding-agent-from-scratch？"),
 ];
 
+const HOME_QUESTIONS = [t("他有哪些实习经历？"), t("他做过哪些 AI 项目？")];
+
 /** Sources shown before the list is folded. */
 const SOURCE_LIMIT = 12;
 
@@ -55,7 +56,7 @@ const FOOTER_NOTE = t("回答可能有误，来源均已链接。");
 
 /* A build with no model configured answers from a handful of canned replies. Saying that
  * is better than a footnote promising retrieval and web search that cannot happen. */
-const OFFLINE_NOTE = t("当前未配置模型，显示的是离线预设回答。公开资料仍以来源为准。");
+const OFFLINE_NOTE = t("离线演示 · 回答为预设示例，请以原文为准。");
 
 interface Props {
   embedded?: boolean;
@@ -99,7 +100,7 @@ function Composer({
     const node = ta.current;
     if (!node) return;
     node.style.height = "auto";
-    node.style.height = `${node.scrollHeight}px`;
+    node.style.height = `${node.scrollHeight + 1}px`;
   }, [value]);
 
   return (
@@ -351,12 +352,6 @@ export default function RongAgent({
   const [override, setOverride] = useState<Transport | null>(null);
   const [soundMuted, setSoundMutedState] = useState(isSoundMuted);
 
-  useEffect(() => {
-    if (embedded) return;
-    document.title = t("问 RONG · Rong He");
-    document.querySelector('meta[property="og:title"]')?.setAttribute("content", document.title);
-  }, [wordmark, embedded]);
-
   /* Every turn takes a number, and stop/reset/a new question all bump it. A transport
    * cannot be forced to return the instant it is cancelled — it stops at its next poll —
    * so without this a stopped turn's tail events land on the turn that replaced it, and
@@ -464,7 +459,7 @@ export default function RongAgent({
       el.scrollHeight - el.scrollTop - el.clientHeight < 80;
   };
 
-  const suggestions = useMemo(() => SEED_QUESTIONS, []);
+  const suggestions = embedded ? HOME_QUESTIONS : SEED_QUESTIONS;
   const lastIndex = state.messages.length - 1;
 
   const ContentTag = embedded ? "section" : "main";
@@ -491,6 +486,21 @@ export default function RongAgent({
 
   return (
     <div className={`app${embedded ? " home-agent" : ""}${state.started ? " has-conversation" : ""}`} ref={appRef}>
+      {embedded && !state.started && (
+        <header className="home-intro">
+          <h1>{isEnglish ? "Hi, I’m Rong He" : "你好，我是贺融"}<span>{isEnglish ? "." : "。"}</span></h1>
+          {isEnglish ? (
+            <p>
+              I built a <a href={localizedHref("/projects/coding-agent-from-scratch")}>coding agent</a> from scratch. I also created <a href={localizedHref("/projects/tickwitness")}>TickWitness</a> so others can verify the results of my quantitative research.
+            </p>
+          ) : (
+            <p>
+              我从零写了一个<a href={localizedHref("/projects/coding-agent-from-scratch")}>编程 Agent</a>，也做量化研究。
+              <br />为了让别人能复核我的实验结果，我开发了 <a href={localizedHref("/projects/tickwitness")}>TickWitness</a>。
+            </p>
+          )}
+        </header>
+      )}
       {embedded ? <div className="home-agent-toolbar">
         <span className="home-agent-label">Ask RONG</span>
         <div className="home-agent-actions">{actions}</div>
@@ -498,22 +508,18 @@ export default function RongAgent({
 
       {!state.started ? (
         <ContentTag className="landing" id={embedded ? undefined : "main-content"}>
-          <p className="eyebrow question-eyebrow">{t("问答 / 从一个问题开始")}</p>
-
-          <h1 className="h1">
-            {t("关于")}{" "}
-            <span className="tilt">
-              {PROFILE.site.wordmark}
-            </span>
-            {t("，尽管问")}</h1>
-
-
-          <p className="question-intro">{t("从一个问题开始，沿着公开资料，了解我的工作。")}</p>
+          {!embedded && (
+            <>
+              <p className="eyebrow question-eyebrow">{t("问答 / 从一个问题开始")}</p>
+              <h1 className="h1">{t("关于")} <span className="tilt">{wordmark}</span>{t("，尽管问")}</h1>
+              <p className="question-intro">{t("从一个问题开始，沿着公开资料，了解我的工作。")}</p>
+            </>
+          )}
           <div className="composer-wrap">
             <Composer
               value={state.draft}
-              placeholder={t("想了解贺融的什么经历？")}
-              rows={2}
+              placeholder={embedded ? t("想了解哪些项目或经历？") : t("想了解贺融的什么经历？")}
+              rows={embedded ? 1 : 2}
               busy={false}
               ambient={embedded}
               onChange={(v) => dispatch({ type: "draft", value: v })}
@@ -523,7 +529,7 @@ export default function RongAgent({
 
             {showSuggestions && (
               <div className="suggestions">
-                {(embedded ? suggestions.slice(0, 3) : suggestions).map((label) => (
+                {suggestions.map((label) => (
                   <button
                     className="chip"
                     key={label}

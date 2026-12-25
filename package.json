@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "postbuild": "node scripts/sharing.test.mjs",
     "preview": "vite preview",
     "corpus": "tsx scripts/build-corpus.ts",
     "typecheck": "tsc -b --noEmit",

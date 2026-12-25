@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { isEnglish, t, localizedHref } from "../i18n";
 import { FEATURED_POST, TIMELINE, blogDate } from "../content/blog";
 import { xHandle } from "../../content/thoughts.json";
@@ -22,13 +21,6 @@ function Arrow({ external = false }: { external?: boolean }) {
 }
 
 export default function BlogPage() {
-  useEffect(() => {
-    document.title = t("思考 · Rong He");
-    document.querySelector('meta[name="description"]')?.setAttribute("content", intro);
-    document.querySelector('meta[property="og:title"]')?.setAttribute("content", document.title);
-    document.querySelector('meta[property="og:description"]')?.setAttribute("content", intro);
-  }, []);
-
   const feature = FEATURED_POST;
   const onX = feature?.source === "x";
   return (
