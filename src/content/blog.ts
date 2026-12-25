@@ -2,7 +2,7 @@ import recordsEn from "../../content/blog.en.json";
 import { isEnglish, formatDate } from "../i18n";
 import records from "../../content/blog.json";
 import standalonePages from "../../content/blog-pages.json";
-import { xHandle, xPosts } from "../../content/thoughts.json";
+import { xPosts } from "../../content/thoughts.json";
 
 export interface BlogSpan {
   text: string;
@@ -13,7 +13,8 @@ export interface BlogSpan {
 export type BlogBlock =
   | { type: "paragraph"; content: BlogSpan[] }
   | { type: "heading"; level: 2 | 3; content: BlogSpan[] }
-  | { type: "list"; items: BlogSpan[][] }
+  | { type: "list"; items: BlogSpan[][]; ordered?: boolean; start?: number }
+  | { type: "quote"; content: BlogSpan[] }
   | { type: "table"; rows: BlogSpan[][][] }
   | { type: "figure"; src: string; width: number; height: number; alt: string; caption: string };
 export interface BlogPost {
@@ -23,6 +24,7 @@ export interface BlogPost {
   category: string;
   publishedAt: string;
   blocks: BlogBlock[];
+  originalLanguage?: string;
 }
 export const BLOG_POSTS = [...(isEnglish ? recordsEn : records) as BlogPost[]].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
@@ -36,26 +38,27 @@ interface BlogEntry {
   source: "site" | "x";
 }
 
-// A post on X needs no local article, page route or translated copy.
-interface XPost {
-  id: string;
-  publishedAt: string;
-  title: string;
-  excerpt: string;
-  titleEn?: string;
-  excerptEn?: string;
-}
+type XPost = typeof xPosts[number];
 
 function xEntry(post: XPost): BlogEntry {
+  const slug = "x-" + post.id;
   return {
-    slug: "x-" + post.id,
-    href: "https://x.com/" + xHandle + "/status/" + post.id,
-    title: (isEnglish && post.titleEn) || post.title,
-    excerpt: (isEnglish && post.excerptEn) || post.excerpt,
-    category: isEnglish ? "Essay" : "长文",
+    slug,
+    href: `/blog/${slug}/`,
+    title: isEnglish ? post.titleEn : post.title,
+    excerpt: isEnglish ? post.excerptEn : post.excerpt,
+    category: isEnglish ? (post.language === "zh-CN" ? "Essay in Chinese" : "Essay") : (post.language === "en" ? "英文长文" : "长文"),
     publishedAt: post.publishedAt,
     source: "x",
   };
+}
+
+// Only the requested article's body is embedded in its HTML entry point.
+export function xArticle(slug: string, blocks: BlogBlock[]): BlogPost | undefined {
+  const post = xPosts.find(post => slug === "x-" + post.id);
+  if (!post || !blocks.length) return;
+  const { title, category, publishedAt } = xEntry(post);
+  return { slug, title, category, publishedAt, originalLanguage: post.language, blocks };
 }
 
 export const BLOG_ENTRIES = [
@@ -79,9 +82,9 @@ export const BLOG_ENTRIES = [
     source: "site",
   })),
   ...xPosts.map(xEntry),
-].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || b.slug.localeCompare(a.slug, "en", { numeric: true }));
 
-// Promote the newest selected X essay. Older selections stay in the timeline.
+// The feature is a shortcut. The monthly archive always includes every article.
 export const FEATURED_POST = BLOG_ENTRIES.find(entry => entry.source === "x") ?? BLOG_ENTRIES[0];
 
 function groupByMonth(entries: BlogEntry[]) {
@@ -95,7 +98,7 @@ function groupByMonth(entries: BlogEntry[]) {
   return Array.from(months);
 }
 
-export const TIMELINE = groupByMonth(BLOG_ENTRIES.filter(entry => entry !== FEATURED_POST));
+export const TIMELINE = groupByMonth(BLOG_ENTRIES);
 
 export function blogDate(date: string): string {
   if (isEnglish) return formatDate(date);

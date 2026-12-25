@@ -8,6 +8,7 @@ import englishProjects from "./content/projects.en.json";
 import blog from "./content/blog.json";
 import englishBlog from "./content/blog.en.json";
 import articles from "./content/blog-pages.json";
+import { xPosts } from "./content/thoughts.json";
 
 type Page = { title: string; description: string; article?: boolean };
 const pages = new Map<string, Page>();
@@ -40,6 +41,9 @@ for (const english of [false, true]) {
   for (const project of english ? englishProjects : projects) {
     add("/projects/" + project.slug, project.name, project.summary);
   }
+  for (const post of xPosts) {
+    add("/blog/x-" + post.id, english ? post.titleEn : post.title, english ? post.excerptEn : post.excerpt, true);
+  }
   for (const post of english ? englishBlog : blog) {
     add("/blog/" + post.slug, post.title, post.subtitle || post.title, true);
   }
@@ -64,6 +68,13 @@ function pageHtml(template: string, path: string) {
   const title = escapeHtml(page.title);
   const description = escapeHtml(page.description);
   const plain = english ? path.slice(3) : path;
+  const article = /^\/blog\/x-(\d+)\/$/.exec(plain);
+  if (article) {
+    const body = readFileSync(new URL(`./content/x-articles/${article[1]}.json`, import.meta.url), "utf8");
+    const json = JSON.stringify(JSON.parse(body)).replaceAll("<", "\\u003c");
+    template = template.replace("</body>", () =>
+      `<script id="article-x-${article[1]}" type="application/json">${json}</script></body>`);
+  }
   const head = [
     `<title>${title}</title>`,
     `<meta name="description" content="${description}">`,

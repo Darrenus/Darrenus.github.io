@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { BLOG_POSTS, BLOG_ENTRIES, FEATURED_POST, TIMELINE, blogDate, type BlogSpan } from "../src/content/blog";
+import { BLOG_POSTS, BLOG_ENTRIES, FEATURED_POST, TIMELINE, blogDate, xArticle, type BlogSpan } from "../src/content/blog";
 import standalonePages from "../content/blog-pages.json";
 import { xHandle, xPosts } from "../content/thoughts.json";
 import { localizedHref } from "../src/i18n";
@@ -9,24 +9,31 @@ import { parseRoute } from "../src/routes";
 
 assert.equal(new Set(BLOG_POSTS.map(post => post.slug)).size, BLOG_POSTS.length);
 assert.match(xHandle, /^[a-zA-Z0-9_]{1,15}$/);
-for (const post of xPosts) {
+const imported = xPosts.map(post => {
   assert.match(post.id, /^\d+$/);
   assert.equal(new Date(post.publishedAt).toISOString().slice(0, 10), post.publishedAt);
-  const url = `https://x.com/${xHandle}/status/${post.id}`;
-  assert.ok(BLOG_ENTRIES.some(entry => entry.source === "x" && entry.href === url));
-  assert.equal(localizedHref(url, "en"), url);
-}
+  const slug = "x-" + post.id;
+  const href = "/blog/" + slug + "/";
+  assert.ok(BLOG_ENTRIES.some(entry => entry.source === "x" && entry.href === href));
+  assert.equal(localizedHref(href, "en"), "/en" + href);
+  const body = readFileSync(new URL("../content/x-articles/" + post.id + ".json", import.meta.url), "utf8");
+  assert.doesNotMatch(body, /\[MaxDepth\]/);
+  const article = xArticle(slug, JSON.parse(body));
+  assert.ok(article && article.originalLanguage === post.language);
+  return article;
+});
+assert.equal(new Set(xPosts.map(post => post.id)).size, xPosts.length);
 assert.equal(new Set(BLOG_ENTRIES.map(post => post.href)).size, BLOG_ENTRIES.length);
 assert.equal(FEATURED_POST.source, xPosts.length ? "x" : "site");
 const chronological = TIMELINE.flatMap(([month, entries]) => {
   assert.ok(entries.every(post => post.publishedAt.startsWith(month + "-")));
   return entries;
 });
-assert.deepEqual(chronological, BLOG_ENTRIES.filter(post => post !== FEATURED_POST));
+assert.deepEqual(chronological, BLOG_ENTRIES);
 assert.deepEqual(chronological.map(post => post.publishedAt), chronological.map(post => post.publishedAt).sort().reverse());
 assert.deepEqual(parseRoute("/blog/"), { kind: "blog" });
 assert.deepEqual(parseRoute("/blog/not_a_slug"), { kind: "not-found" });
-for (const post of BLOG_POSTS) {
+for (const post of [...BLOG_POSTS, ...imported]) {
   assert.match(post.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
   assert.deepEqual(parseRoute(`/blog/${post.slug}/`), { kind: "blog-post", slug: post.slug });
   assert.ok(post.title && post.category && post.blocks.length);

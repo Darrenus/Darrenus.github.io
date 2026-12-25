@@ -28,20 +28,24 @@ export default function BlogPostPage({ post }: { post: BlogPost }) {
           <header className="research-hero blog-post-header">
             <div className="research-container">
               <a className="blog-back" href={localizedHref("/blog")}>{t("← 思考")}</a>
-              <div className="blog-post-meta"><span>{post.category}</span><time dateTime={post.publishedAt}>{blogDate(post.publishedAt)}</time></div>
+              <div className="blog-post-meta">{post.originalLanguage && <span>{isEnglish ? "Rong He" : "贺融"}</span>}<span>{post.category}</span><time dateTime={post.publishedAt}>{blogDate(post.publishedAt)}</time></div>
               <h1 id="post-title">{post.title}</h1>
               {post.subtitle && <p className="blog-post-subtitle">{post.subtitle}</p>}
             </div>
           </header>
-          <div className="blog-post-body">
+          <div className="blog-post-body" lang={post.originalLanguage}>
             {post.blocks.map((block, index) => {
               switch (block.type) {
+                case "quote": return <blockquote key={index}><RichText spans={block.content} /></blockquote>;
                 case "paragraph": return <p key={index}><RichText spans={block.content} /></p>;
                 case "heading": {
                   const Heading = block.level === 2 ? "h2" : "h3";
                   return <Heading key={index}><RichText spans={block.content} /></Heading>;
                 }
-                case "list": return <ul key={index}>{block.items.map((item, i) => <li key={i}><RichText spans={item} /></li>)}</ul>;
+                case "list": {
+                  const items = block.items.map((item, i) => <li key={i}><RichText spans={item} /></li>);
+                  return block.ordered ? <ol key={index} start={block.start}>{items}</ol> : <ul key={index}>{items}</ul>;
+                }
                 case "table": return (
                   <div key={index} className="blog-table-scroll" role="region" aria-label={t("三个情景的核心结果对比表，可横向滚动")} tabIndex={0}>
                     <table>
@@ -60,7 +64,7 @@ export default function BlogPostPage({ post }: { post: BlogPost }) {
                 );
               }
             })}
-            <nav className="blog-post-end" aria-label={t("文章导航")}><a href={localizedHref("/blog")}>{t("← 返回思考")}</a><a href={localizedHref("#post-title")}>{t("回到标题 ↑")}</a></nav>
+            <nav lang={isEnglish ? "en" : "zh-CN"} className="blog-post-end" aria-label={t("文章导航")}><a href={localizedHref("/blog")}>{t("← 返回思考")}</a><a href={localizedHref("#post-title")}>{t("回到标题 ↑")}</a></nav>
           </div>
         </article>
       </main>

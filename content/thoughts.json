@@ -2,8 +2,36 @@
   "xHandle": "Darrenus_rong",
   "xPosts": [
     {
+      "id": "2136433071360782488",
+      "publishedAt": "2026-12-25",
+      "language": "zh-CN",
+      "title": "罗振宇讲座精读：AI 时代，人能做什么",
+      "titleEn": "What Can We Do in the Age of AI? Notes on Luo Zhenyu’s Lecture",
+      "excerpt": "与其追问自己会不会被 AI 替代，罗振宇建议换个问法。过去做不到的事，今天有哪些可以试试？我从这场讲座里挑出了三个关键词，数据、信用和志向。",
+      "excerptEn": "Luo Zhenyu asks what we can do today that used to be out of reach. My notes explore personal data, trust and the ambitions we choose for ourselves."
+    },
+    {
+      "id": "2136020355273867760",
+      "publishedAt": "2026-12-24",
+      "language": "zh-CN",
+      "title": "AI 创造 1,900 万个岗位，也干掉 1,800 万个。2027 年该学什么？",
+      "titleEn": "AI Creates 19 Million Jobs and Displaces 18 Million. What Should We Learn in 2027?",
+      "excerpt": "新增和消失的岗位相差不大，变化最大的却是工作内容。对照世界经济论坛的报告，看看哪些技能值得学，以及怎样避免把思考也交给 AI。",
+      "excerptEn": "A small net change in employment conceals a much larger shift in what people do. I look at which skills to learn and how to keep thinking for ourselves as we use AI."
+    },
+    {
+      "id": "2135778895916130656",
+      "publishedAt": "2026-12-24",
+      "language": "zh-CN",
+      "title": "温铁军讲座深度解析：三大过剩、AI 泡沫与县域出路",
+      "titleEn": "Wen Tiejun on Three Surpluses, the AI Bubble and Rural China",
+      "excerpt": "温铁军为什么从 AI 泡沫谈到县域与乡村？我沿着这场讲座的论证逐项核对数据，也标出历史类比和解决方案中值得追问的地方。",
+      "excerptEn": "Why does a lecture about the AI bubble end in rural China? I check the figures and examine the gaps in Wen Tiejun’s historical analogy and proposed solution."
+    },
+    {
       "id": "2132719276880699619",
       "publishedAt": "2026-12-15",
+      "language": "zh-CN",
       "title": "自律者最自由：德国古典哲学如何抵御AI焦虑",
       "titleEn": "Freedom in Self-Discipline: How German Philosophy Helps Me Face AI Anxiety",
       "excerpt": "AI 能帮我学会一门新学科，却不能替我决定要成为什么样的人。从康德到洪堡，聊聊德国古典哲学如何缓解我的 AI 焦虑。",

@@ -13,12 +13,19 @@ assert.equal(png.readUInt32BE(20), 630);
 const routes = ["/", "/projects/", "/blog/", "/research/", "/resume/", "/ragent/", "/privacy/", "/terms/"];
 for (const project of json("projects")) routes.push("/projects/" + project.slug + "/");
 for (const post of json("blog")) routes.push("/blog/" + post.slug + "/");
+for (const post of json("thoughts").xPosts) routes.push("/blog/x-" + post.id + "/");
 const paths = [...routes, ...routes.map(path => "/en" + path), ...json("blog-pages").map(page => page.href)];
 const origin = "https://rong.bio";
 
 for (const path of paths) {
   const html = read("dist" + path + (path.endsWith("/") ? "index.html" : "")).toString();
   const head = html.split("</head>")[0];
+  const article = /\/blog\/x-(\d+)\/$/.exec(path);
+  if (article) {
+    const match = html.match(/<script id="article-x-(\d+)" type="application\/json">([^<]*)<\/script>/);
+    assert.ok(match && match[1] === article[1], "Missing article body at " + path);
+    assert.deepEqual(JSON.parse(match[2]), json("x-articles/" + article[1]));
+  } else assert.ok(!html.includes('id="article-x-'));
   function tag(name) {
     const tags = [...head.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]+)"/g)]
       .filter(match => match[1] === name);

@@ -6,7 +6,7 @@ import RongAgent from "./ui/RongAgent";
 import PortalHome from "./ui/PortalHome";
 import ResumePage from "./ui/ResumePage";
 import BlogPostPage from "./ui/BlogPostPage";
-import { BLOG_POSTS } from "./content/blog";
+import { BLOG_POSTS, xArticle } from "./content/blog";
 import BlogPage from "./ui/BlogPage";
 import ResearchPage from "./ui/ResearchPage";
 import ProjectsPage from "./ui/ProjectsPage";
@@ -62,7 +62,10 @@ const project = route.kind === "project"
 
 const page = (() => {
   if (route.kind === "blog-post") {
-    const post = BLOG_POSTS.find((entry) => entry.slug === route.slug);
+    const embedded = document.getElementById("article-" + route.slug);
+    const post = embedded?.textContent
+      ? xArticle(route.slug, JSON.parse(embedded.textContent))
+      : BLOG_POSTS.find((entry) => entry.slug === route.slug);
     return post ? <BlogPostPage post={post} /> : <NotFoundPage />;
   }
   if (route.kind === "privacy" || route.kind === "terms") return <LegalPage kind={route.kind} />;

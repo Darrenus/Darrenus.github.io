@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createServer } from "vite";
@@ -19,7 +20,8 @@ for (const language of ["zh", "en"]) {
     assert.equal(isEnglish, language === "en");
     const { default: ResumePage } = await server.ssrLoadModule("/src/ui/ResumePage.tsx");
     const { default: BlogPage } = await server.ssrLoadModule("/src/ui/BlogPage.tsx");
-    const { BLOG_ENTRIES } = await server.ssrLoadModule("/src/content/blog.ts");
+    const { default: BlogPostPage } = await server.ssrLoadModule("/src/ui/BlogPostPage.tsx");
+    const { BLOG_ENTRIES, xArticle } = await server.ssrLoadModule("/src/content/blog.ts");
     const { localizedHref } = await server.ssrLoadModule("/src/i18n.ts");
     const { default: ProjectsPage } = await server.ssrLoadModule("/src/ui/ProjectsPage.tsx");
     const { default: ProjectPage } = await server.ssrLoadModule("/src/ui/ProjectPage.tsx");
@@ -28,10 +30,19 @@ for (const language of ["zh", "en"]) {
 
     const blog = renderToStaticMarkup(createElement(BlogPage));
     assert.ok(blog.includes(language === "en" ? "<h1>Thoughts</h1>" : "<h1>思考</h1>"));
+    const timeline = blog.slice(blog.indexOf('class="thoughts-timeline"'));
+    assert.doesNotMatch(blog, /x\.com\/[^"]+\/(?:status|articles)/);
     for (const post of BLOG_ENTRIES) {
       const link = `href="${localizedHref(post.href)}"`;
-      assert.equal(blog.split(link).length, 2, `${language}: show ${post.slug} exactly once`);
-      if (post.source === "x") assert.ok(blog.includes(link + ' target="_blank" rel="noopener noreferrer"'));
+      assert.equal(timeline.split(link).length, 2, `${language}: show ${post.slug} once in the timeline`);
+      if (post.source === "x") {
+        const data = readFileSync(new URL(`../content/x-articles/${post.slug.slice(2)}.json`, import.meta.url), "utf8");
+        const article = xArticle(post.slug, JSON.parse(data));
+        const html = renderToStaticMarkup(createElement(BlogPostPage, { post: article }));
+        assert.ok(html.includes('id="post-title"') && html.includes('class="blog-post-body"'));
+        assert.ok(html.includes(`href="${localizedHref("/blog")}"`));
+        if (article.blocks.some((b: { ordered?: boolean }) => b.ordered)) assert.ok(html.includes("<ol"));
+      }
     }
     const resume = renderToStaticMarkup(createElement(ResumePage));
     assert.match(resume, /id="resume-title"/);

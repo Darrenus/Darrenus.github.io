@@ -22,7 +22,6 @@ function Arrow({ external = false }: { external?: boolean }) {
 
 export default function BlogPage() {
   const feature = FEATURED_POST;
-  const onX = feature?.source === "x";
   return (
     <div className="research-page blog-page">
       <SiteHeader current="blog" />
@@ -42,17 +41,16 @@ export default function BlogPage() {
 
         {feature && (
           <article className="thoughts-feature">
-            <a href={localizedHref(feature.href)} target={onX ? "_blank" : undefined}
-              rel={onX ? "noopener noreferrer" : undefined}>
+            <a href={localizedHref(feature.href)}>
               <EssayCover />
               <div className="feature-copy">
                 <div className="feature-meta">
                   <span><span aria-hidden="true">✦</span> {t("精选文章")}</span>
                   <time dateTime={feature.publishedAt}>{blogDate(feature.publishedAt)}</time>
                 </div>
-                <h2 aria-label={feature.title}>{feature.title.split(/[：:]/, 1)[0]}</h2>
+                <h2>{feature.title}</h2>
                 <p>{feature.excerpt}</p>
-                <span className="feature-read">{onX ? t("在 X 上阅读") : t("阅读全文")} <Arrow external={onX} /></span>
+                <span className="feature-read">{t("阅读全文")} <Arrow /></span>
               </div>
             </a>
           </article>
@@ -65,34 +63,24 @@ export default function BlogPage() {
               <section key={month} className="thoughts-month">
                 <h3><time dateTime={month}>{monthLabel.format(new Date(month + "-01"))}</time></h3>
                 <ol>
-                  {entries.map(post => {
-                    const external = post.source === "x";
-                    return (
-                      <li key={post.slug}>
-                        <a href={localizedHref(post.href)} target={external ? "_blank" : undefined}
-                          rel={external ? "noopener noreferrer" : undefined}>
-                          <div className="thoughts-meta">
-                            <time dateTime={post.publishedAt} aria-label={blogDate(post.publishedAt)}>
-                              {post.publishedAt.slice(8)}{isEnglish ? "" : " 日"}
-                            </time>
-                            <span>{post.category}</span>
-                            <span>{external ? t("在 X 上阅读") : t("本站")}</span>
-                          </div>
-                          <h4>{post.title}</h4>
-                          <p>{post.excerpt}</p>
-                          <Arrow external={external} />
-                        </a>
-                      </li>
-                    );
-                  })}
+                  {entries.map(post => (
+                    <li key={post.slug}>
+                      <a href={localizedHref(post.href)}>
+                        <div className="thoughts-meta">
+                          <time dateTime={post.publishedAt} aria-label={blogDate(post.publishedAt)}>
+                            {post.publishedAt.slice(8)}{isEnglish ? "" : " 日"}
+                          </time>
+                          <span>{post.category}</span>
+                        </div>
+                        <h4>{post.title}</h4>
+                        <p>{post.excerpt}</p>
+                        <Arrow />
+                      </a>
+                    </li>
+                  ))}
                 </ol>
               </section>
             ))}
-            {xHandle && (
-              <a className="thoughts-all" href={"https://x.com/" + xHandle + "/articles"} target="_blank" rel="noopener noreferrer">
-                {t("查看全部 X 长文")} <Arrow external />
-              </a>
-            )}
           </section>
         )}
       </main>
